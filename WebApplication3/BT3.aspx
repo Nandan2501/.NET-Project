@@ -280,17 +280,15 @@
                 <div class="rc-payment">
 
                     <h3>
-                        Full Payment Method (Required Upfront)
+                        Payment Method
                     </h3>
 
                     <asp:RadioButtonList ID="rblPaymentMethod" runat="server" RepeatDirection="Horizontal" CssClass="d-flex flex-wrap gap-4 mt-2">
-                        <asp:ListItem Text="UPI (GPay / PhonePe / Paytm)" Value="UPI" Selected="True" />
-                        <asp:ListItem Text="Debit / Credit Card" Value="Card" />
-                        <asp:ListItem Text="Net Banking" Value="Net Banking" />
+                        <asp:ListItem Text="Cash" Value="Cash" Selected="True" />
                     </asp:RadioButtonList>
 
                     <div class="mt-2 p-2 rounded bg-light border small text-secondary">
-                        Full payment is held securely. Once a driver accepts and arrives at pickup, you confirm arrival to release 50% to the driver, and confirm delivery to release the remaining 50%.
+                        Payment will be made in Cash. Once a driver accepts and arrives at pickup, confirm arrival and delivery to complete the trip.
                     </div>
 
                     <asp:Label ID="lblError" runat="server" ForeColor="Red" CssClass="d-block mt-2" />
@@ -316,7 +314,7 @@
                     <asp:Button
                         ID="btnConfirm"
                         runat="server"
-                        Text="Pay Full Amount &amp; Confirm Booking"
+                        Text="Confirm Booking (Cash)"
                         CssClass="rc-confirm-btn"
                         OnClick="btnConfirm_Click" />
 

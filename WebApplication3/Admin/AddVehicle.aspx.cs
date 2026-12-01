@@ -50,7 +50,11 @@ namespace WebApplication3
 
                     txtVehicleType.Text = r["VehicleType"]?.ToString() ?? "";
                     txtLicensePlate.Text = r["RegistrationNumber"]?.ToString() ?? "";
-                    txtStatus.Text = r["VehicleStatus"]?.ToString() ?? "Active";
+                    string status = r["VehicleStatus"]?.ToString() ?? "Active";
+                    if (ddlStatus.Items.FindByValue(status) == null && !string.IsNullOrWhiteSpace(status))
+                        ddlStatus.Items.Add(new ListItem(status, status));
+                    if (ddlStatus.Items.FindByValue(status) != null)
+                        ddlStatus.SelectedValue = status;
                     txtCapacity.Text = r["CapacityKg"] != DBNull.Value ? Convert.ToInt32(r["CapacityKg"]).ToString() : "5000";
                     txtAge.Text = r["VehicleAge"] != DBNull.Value ? r["VehicleAge"].ToString() : "3";
 
@@ -79,7 +83,7 @@ namespace WebApplication3
             string vehicleName = ddlVehicleName.SelectedValue;
             string vehicleType = txtVehicleType.Text.Trim();
             string plate = txtLicensePlate.Text.Trim();
-            string status = string.IsNullOrWhiteSpace(txtStatus.Text) ? "Active" : txtStatus.Text.Trim();
+            string status = string.IsNullOrWhiteSpace(ddlStatus.SelectedValue) ? "Active" : ddlStatus.SelectedValue;
             string aadhar = txtAadhar.SelectedValue;
             string notes = txtNotes.Text.Trim();
 

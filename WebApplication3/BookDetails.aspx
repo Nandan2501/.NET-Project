@@ -110,6 +110,51 @@
             </div>
 
 
+            <!-- ================= DRIVER REVIEW & RATING ================= -->
+
+            <asp:Panel ID="pnlDriverReview" runat="server" Visible="false" CssClass="bd-card">
+
+                <h3>Driver Review &amp; Rating</h3>
+
+                <asp:Panel ID="pnlReviewForm" runat="server" Visible="false">
+                    <p class="small text-secondary mb-2">
+                        Rate your trip experience with <strong id="lblReviewDriverName" runat="server">Driver</strong>:
+                    </p>
+
+                    <div class="mb-2">
+                        <asp:RadioButtonList ID="rblRating" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex flex-wrap gap-3">
+                            <asp:ListItem Text="5 ★ Excellent" Value="5" Selected="True" />
+                            <asp:ListItem Text="4 ★ Good" Value="4" />
+                            <asp:ListItem Text="3 ★ Average" Value="3" />
+                            <asp:ListItem Text="2 ★ Fair" Value="2" />
+                            <asp:ListItem Text="1 ★ Poor" Value="1" />
+                        </asp:RadioButtonList>
+                    </div>
+
+                    <div class="mb-2">
+                        <asp:TextBox ID="txtReviewComment" runat="server" TextMode="MultiLine" Rows="3" MaxLength="1000"
+                            CssClass="form-control form-control-sm"
+                            placeholder="Write your feedback about the driver (optional)..." />
+                    </div>
+
+                    <asp:Button ID="btnSubmitReview" runat="server" Text="Submit Review"
+                        CssClass="btn btn-primary btn-sm" CausesValidation="false" OnClick="btnSubmitReview_Click" />
+
+                    <asp:Label ID="lblReviewMsg" runat="server" CssClass="d-block mt-2 fw-semibold" />
+                </asp:Panel>
+
+                <asp:Panel ID="pnlSubmittedReview" runat="server" Visible="false" CssClass="p-3 rounded border bg-light">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <span class="badge bg-warning text-dark fs-6"><asp:Literal ID="litReviewStars" runat="server" /></span>
+                        <strong class="small text-dark"><asp:Literal ID="litReviewScore" runat="server" /></strong>
+                        <span class="small text-muted ms-auto"><asp:Literal ID="litReviewDate" runat="server" /></span>
+                    </div>
+                    <p class="mb-0 mt-2 small text-dark"><asp:Literal ID="litReviewComment" runat="server" /></p>
+                </asp:Panel>
+
+            </asp:Panel>
+
+
             <!-- ================= LOAD DETAILS ================= -->
 
             <div class="bd-card">

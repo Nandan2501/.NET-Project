@@ -17,8 +17,6 @@ namespace WebApplication3
 
         private void LoadCustomers()
         {
-            string search = txtSearch != null ? txtSearch.Text.Trim() : "";
-
             DataTable dt = DbHelper.ExecuteQuery(@"
                 SELECT 
                     u.UserId,
@@ -29,24 +27,11 @@ namespace WebApplication3
                     u.Email
                 FROM Users u
                 WHERE u.Role = 'Customer'
-                  AND (@Search = '' OR u.FullName LIKE '%' + @Search + '%' OR u.Email LIKE '%' + @Search + '%' OR u.Phone LIKE '%' + @Search + '%')
-                ORDER BY u.UserId DESC",
-                new SqlParameter("@Search", search));
+                ORDER BY u.UserId DESC");
 
             rptCustomers.DataSource = dt;
             rptCustomers.DataBind();
             litCustomerCount.Text = "All Registered Customers (" + dt.Rows.Count + ")";
-        }
-
-        protected void btnSearch_Click(object sender, EventArgs e)
-        {
-            LoadCustomers();
-        }
-
-        protected void btnClearSearch_Click(object sender, EventArgs e)
-        {
-            txtSearch.Text = "";
-            LoadCustomers();
         }
 
         protected void btnToggleAddForm_Click(object sender, EventArgs e)

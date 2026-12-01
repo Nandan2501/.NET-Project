@@ -29,29 +29,7 @@
 
             <!-- LOGO SECTION -->
             <div class="company-logo-section">
-                <div class="company-logo">
-                    <asp:Image ID="imgCompanyLogo" runat="server" Visible="false" style="width:56px;height:56px;object-fit:contain;border-radius:8px;" />
-                    <asp:Literal ID="litLogoEmoji" runat="server" Text="🚚" />
-                </div>
-
-                <div class="logo-actions d-flex flex-wrap align-items-center gap-2">
-                    <asp:FileUpload ID="fuCompanyLogo" runat="server" CssClass="form-control form-control-sm" style="max-width:220px;" />
-                    <asp:Button
-                        ID="btnUploadLogo"
-                        runat="server"
-                        Text="Upload New Logo"
-                        CausesValidation="false"
-                        CssClass="btn-upload-logo"
-                        OnClick="btnUploadLogo_Click" />
-
-                    <asp:Button
-                        ID="btnRemoveLogo"
-                        runat="server"
-                        Text="Remove"
-                        CausesValidation="false"
-                        CssClass="btn-remove-logo"
-                        OnClick="btnRemoveLogo_Click" />
-                </div>
+                <div class="company-logo">🚚</div>
             </div>
 
             <!-- FORM -->

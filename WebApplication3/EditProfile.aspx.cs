@@ -1,7 +1,6 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
 
 namespace WebApplication3
 {
@@ -19,7 +18,7 @@ namespace WebApplication3
         {
             int userId = DbHelper.GetLoggedInUserId(Session);
             DataTable dt = DbHelper.ExecuteQuery(@"
-                SELECT TOP 1 u.FullName, u.Email, u.Phone, u.ProfilePhoto,
+                SELECT TOP 1 u.FullName, u.Email, u.Phone,
                        FORMAT(u.DateOfBirth, 'yyyy-MM-dd') AS DOB,
                        ISNULL(a.FullAddress, '') AS FullAddress
                 FROM Users u
@@ -35,10 +34,6 @@ namespace WebApplication3
                 txtPhone.Text = row["Phone"]?.ToString() ?? "";
                 txtDateOfBirth.Text = row["DOB"]?.ToString() ?? "";
                 txtAddress.Text = row["FullAddress"]?.ToString() ?? "";
-
-                string photo = row["ProfilePhoto"]?.ToString();
-                if (!string.IsNullOrEmpty(photo))
-                    imgProfile.ImageUrl = photo;
             }
         }
 
@@ -67,37 +62,15 @@ namespace WebApplication3
             if (DateTime.TryParse(dobStr, out dob))
                 dobValue = dob;
 
-            string photoPath = null;
-            if (fuProfilePhoto.HasFile)
-            {
-                string ext = Path.GetExtension(fuProfilePhoto.FileName)?.ToLowerInvariant();
-                if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".webp")
-                {
-                    string uploadDir = Server.MapPath("~/Uploads/Profiles/");
-                    Directory.CreateDirectory(uploadDir);
-                    string fileName = "user_" + userId + "_" + DateTime.Now.Ticks + ext;
-                    fuProfilePhoto.SaveAs(Path.Combine(uploadDir, fileName));
-                    photoPath = "~/Uploads/Profiles/" + fileName;
-                }
-                else
-                {
-                    lblMessage.ForeColor = System.Drawing.Color.Red;
-                    lblMessage.Text = "Only JPG, PNG, or WEBP images are allowed.";
-                    return;
-                }
-            }
-
             string err;
             DbHelper.ExecuteNonQueryWithError(@"
                 UPDATE Users 
-                SET FullName = @FullName, Email = @Email, Phone = @Phone, DateOfBirth = @DOB,
-                    ProfilePhoto = COALESCE(@Photo, ProfilePhoto)
+                SET FullName = @FullName, Email = @Email, Phone = @Phone, DateOfBirth = @DOB
                 WHERE UserId = @UserId", out err,
                 new SqlParameter("@FullName", fullName),
                 new SqlParameter("@Email", email),
                 new SqlParameter("@Phone", phone),
                 new SqlParameter("@DOB", dobValue),
-                new SqlParameter("@Photo", (object)photoPath ?? DBNull.Value),
                 new SqlParameter("@UserId", userId));
 
             if (!string.IsNullOrEmpty(err))

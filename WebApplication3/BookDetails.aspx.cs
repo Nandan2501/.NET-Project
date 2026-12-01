@@ -37,6 +37,7 @@ namespace WebApplication3
                     N'₹' + FORMAT(ISNULL(p.Amount, ISNULL(b.BaseFare, 0) + ISNULL(b.TollsTaxes, 0)), 'N2') AS TotalAmount,
                     ISNULL(b.VehicleType, 'Medium Truck') AS VehicleType,
                     ISNULL(v.RegistrationNumber, 'Pending') AS RegNo,
+                    ISNULL(b.DriverId, 0) AS DriverId,
                     ISNULL(du.FullName, 'Waiting for Driver') AS DriverName,
                     ISNULL(du.Phone, '-') AS DriverPhone,
                     ISNULL(ld.LoadType, 'Standard Cargo') AS LoadType,
@@ -110,6 +111,39 @@ namespace WebApplication3
                     litWorkflowStatus.Text = "Trip completed! Both halves (100%) of the driver payout have been released.";
                 else
                     litWorkflowStatus.Text = "This booking has been cancelled.";
+
+                int driverId = Convert.ToInt32(r["DriverId"]);
+                if (status.Equals("Completed", StringComparison.OrdinalIgnoreCase) && driverId > 0)
+                {
+                    pnlDriverReview.Visible = true;
+                    lblReviewDriverName.InnerText = r["DriverName"].ToString();
+
+                    DataTable revDt = DbHelper.GetDriverReviewForBooking(bookingId);
+                    if (revDt.Rows.Count > 0)
+                    {
+                        var rev = revDt.Rows[0];
+                        int rating = Convert.ToInt32(rev["Rating"]);
+                        string comment = rev["ReviewText"].ToString();
+
+                        pnlReviewForm.Visible = false;
+                        pnlSubmittedReview.Visible = true;
+                        litReviewStars.Text = new string('★', rating) + new string('☆', 5 - rating);
+                        litReviewScore.Text = rating + " / 5";
+                        litReviewComment.Text = string.IsNullOrWhiteSpace(comment)
+                            ? "No written comment provided."
+                            : Server.HtmlEncode(comment);
+                        litReviewDate.Text = "Submitted on " + rev["ReviewDate"];
+                    }
+                    else
+                    {
+                        pnlReviewForm.Visible = true;
+                        pnlSubmittedReview.Visible = false;
+                    }
+                }
+                else
+                {
+                    pnlDriverReview.Visible = false;
+                }
             }
         }
 
@@ -156,6 +190,31 @@ namespace WebApplication3
 
             lblDetailMsg.ForeColor = System.Drawing.Color.Green;
             lblDetailMsg.Text = "Payment completed successfully!";
+            LoadBookingDetails();
+        }
+
+        protected void btnSubmitReview_Click(object sender, EventArgs e)
+        {
+            if (ViewState["CurrentBookingId"] == null) return;
+            int bookingId = Convert.ToInt32(ViewState["CurrentBookingId"]);
+            int customerId = DbHelper.GetLoggedInUserId(Session);
+
+            int rating;
+            if (!int.TryParse(rblRating.SelectedValue, out rating))
+                rating = 0;
+
+            string msg;
+            bool ok = DbHelper.SubmitDriverReview(bookingId, customerId, rating, txtReviewComment.Text, out msg);
+            lblReviewMsg.ForeColor = ok ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+            lblReviewMsg.Text = msg;
+
+            if (ok)
+            {
+                txtReviewComment.Text = "";
+                lblDetailMsg.ForeColor = System.Drawing.Color.Green;
+                lblDetailMsg.Text = msg;
+            }
+
             LoadBookingDetails();
         }
     }

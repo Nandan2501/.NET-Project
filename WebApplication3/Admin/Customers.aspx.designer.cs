@@ -2,9 +2,6 @@ namespace WebApplication3
 {
     public partial class Customers
     {
-        protected global::System.Web.UI.WebControls.TextBox txtSearch;
-        protected global::System.Web.UI.WebControls.Button btnSearch;
-        protected global::System.Web.UI.WebControls.Button btnClearSearch;
         protected global::System.Web.UI.WebControls.Button btnToggleAddForm;
         protected global::System.Web.UI.WebControls.Label lblCustomerMessage;
         protected global::System.Web.UI.WebControls.Panel pnlAddCustomer;

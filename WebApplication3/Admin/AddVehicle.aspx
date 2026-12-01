@@ -115,18 +115,23 @@
 
                 <!-- STATUS -->
                 <div class="av-form-group">
-                    <label for="txtStatus">Status</label>
-                    <asp:TextBox
-                        ID="txtStatus"
+                    <label for="ddlStatus">Status</label>
+                    <asp:DropDownList
+                        ID="ddlStatus"
                         runat="server"
-                        CssClass="av-input"
-                        Text="Active">
-                    </asp:TextBox>
+                        CssClass="av-input">
+                        <asp:ListItem Value="">Select status</asp:ListItem>
+                        <asp:ListItem Value="Active" Selected="True">Active</asp:ListItem>
+                        <asp:ListItem Value="Available">Available</asp:ListItem>
+                        <asp:ListItem Value="Maintenance">Maintenance</asp:ListItem>
+                        <asp:ListItem Value="Inactive">Inactive</asp:ListItem>
+                    </asp:DropDownList>
                     <asp:RequiredFieldValidator
                         ID="rfvStatus"
                         runat="server"
-                        ControlToValidate="txtStatus"
-                        ErrorMessage="Status is required."
+                        ControlToValidate="ddlStatus"
+                        InitialValue=""
+                        ErrorMessage="Please select a status."
                         ForeColor="Red"
                         Display="Dynamic"
                         CssClass="text-danger small validator-msg mt-1">

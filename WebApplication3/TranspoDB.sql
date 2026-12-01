@@ -250,3 +250,20 @@ CREATE TABLE RegistrationOtps (
     CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME()
 );
 GO
+
+-- 15. DRIVER REVIEWS: Customer ratings and reviews after trip completion
+IF OBJECT_ID('dbo.DriverReviews', 'U') IS NULL
+CREATE TABLE DriverReviews (
+    ReviewId INT IDENTITY(1,1) PRIMARY KEY,
+    BookingId INT NOT NULL UNIQUE,
+    CustomerId INT NOT NULL,
+    DriverId INT NOT NULL,
+    Rating INT NOT NULL CHECK (Rating BETWEEN 1 AND 5),
+    ReviewText NVARCHAR(1000) NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+
+    FOREIGN KEY (BookingId) REFERENCES Bookings(BookingId),
+    FOREIGN KEY (CustomerId) REFERENCES Users(UserId),
+    FOREIGN KEY (DriverId) REFERENCES Drivers(DriverId)
+);
+GO

@@ -1,6 +1,5 @@
 using System;
 using System.Data;
-using System.IO;
 
 namespace WebApplication3
 {
@@ -32,54 +31,7 @@ namespace WebApplication3
                 else if (k == "SmtpHost" && !string.IsNullOrEmpty(v)) txtSmtpHost.Text = v;
                 else if (k == "SmtpPort" && !string.IsNullOrEmpty(v)) txtSmtpPort.Text = v;
                 else if (k == "SmtpEmail") txtSmtpEmail.Text = v;
-                else if (k == "CompanyLogoPath" && !string.IsNullOrEmpty(v))
-                {
-                    imgCompanyLogo.ImageUrl = v;
-                    imgCompanyLogo.Visible = true;
-                    litLogoEmoji.Visible = false;
-                }
             }
-        }
-
-        protected void btnUploadLogo_Click(object sender, EventArgs e)
-        {
-            if (!fuCompanyLogo.HasFile)
-            {
-                lblMessage.ForeColor = System.Drawing.Color.Red;
-                lblMessage.Text = "Please choose an image file first.";
-                return;
-            }
-
-            string ext = Path.GetExtension(fuCompanyLogo.FileName)?.ToLowerInvariant();
-            if (ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".webp")
-            {
-                lblMessage.ForeColor = System.Drawing.Color.Red;
-                lblMessage.Text = "Only PNG, JPG, or WEBP logos are allowed.";
-                return;
-            }
-
-            string dir = Server.MapPath("~/Uploads/Company/");
-            Directory.CreateDirectory(dir);
-            string fileName = "logo_" + DateTime.Now.Ticks + ext;
-            fuCompanyLogo.SaveAs(Path.Combine(dir, fileName));
-            string relPath = "~/Uploads/Company/" + fileName;
-
-            DbHelper.SaveAppSetting("CompanyLogoPath", relPath);
-            imgCompanyLogo.ImageUrl = relPath;
-            imgCompanyLogo.Visible = true;
-            litLogoEmoji.Visible = false;
-
-            lblMessage.ForeColor = System.Drawing.Color.Green;
-            lblMessage.Text = "Company logo uploaded and saved to database.";
-        }
-
-        protected void btnRemoveLogo_Click(object sender, EventArgs e)
-        {
-            DbHelper.SaveAppSetting("CompanyLogoPath", "");
-            imgCompanyLogo.Visible = false;
-            litLogoEmoji.Visible = true;
-            lblMessage.ForeColor = System.Drawing.Color.Green;
-            lblMessage.Text = "Company logo removed.";
         }
 
         protected void btnUpdateProfile_Click(object sender, EventArgs e)

@@ -30,26 +30,6 @@
         <!-- PROFILE CARD -->
         <div class="edit-profile-card">
 
-            <!-- PHOTO -->
-            <div class="photo-section">
-                <div class="profile-photo">
-                    <asp:Image
-                        ID="imgProfile"
-                        runat="server"
-                        ImageUrl="~/Images/profile.jpg"
-                        AlternateText="Profile Photo" />
-                </div>
-
-                <asp:FileUpload
-                    ID="fuProfilePhoto"
-                    runat="server"
-                    CssClass="photo-upload" />
-
-                <div class="photo-help" style="font-size: 16px;">
-                    Allowed JPG, PNG. Max size of 800KB
-                </div>
-            </div>
-
             <!-- FORM -->
             <div class="profile-form">
 

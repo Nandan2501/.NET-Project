@@ -47,27 +47,27 @@
 
             <!-- AVAILABLE OPEN TRIPS PREVIEW -->
             <div class="active-route-card mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                     <h2 class="mb-0">Available Trips to Confirm</h2>
-                    <a href="trips.aspx" class="btn btn-outline-primary btn-sm">View All Trips</a>
+                    <a href="trips.aspx" class="btn btn-outline-primary btn-sm text-nowrap">View All Trips</a>
                 </div>
                 <asp:Label ID="lblDashMsg" runat="server" CssClass="d-block mb-2 fw-semibold" />
                 <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th>Trip ID</th>
                                 <th>Cities (From → To)</th>
                                 <th>Load Details</th>
                                 <th>Your Payout</th>
-                                <th>Action</th>
+                                <th class="text-end">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <asp:Repeater ID="rptOpenTrips" runat="server" OnItemCommand="rptOpenTrips_ItemCommand">
                                 <ItemTemplate>
                                     <tr>
-                                        <td class="fw-semibold"><%# Eval("BookingNumber") %></td>
+                                        <td class="fw-semibold text-nowrap text-primary"><%# Eval("BookingNumber") %></td>
                                         <td>
                                             <strong><%# Server.HtmlEncode(Eval("CitiesRoute").ToString()) %></strong>
                                             <div class="small text-muted"><%# Server.HtmlEncode(Eval("VehicleType").ToString()) %></div>
@@ -75,17 +75,17 @@
                                         <td>
                                             <%# Server.HtmlEncode(Eval("LoadSummary").ToString()) %>
                                         </td>
-                                        <td class="fw-bold text-success">
+                                        <td class="fw-bold text-success text-nowrap">
                                             <%# Eval("TotalPayout") %>
                                             <div class="small text-muted fw-normal">50% arrival + 50% delivery</div>
                                         </td>
-                                        <td>
+                                        <td class="text-end text-nowrap">
                                             <asp:LinkButton ID="btnAccept" runat="server"
                                                 CommandName="AcceptTrip"
                                                 CommandArgument='<%# Eval("BookingId") %>'
                                                 Text="Confirm Trip"
                                                 OnClientClick="return confirm('Confirm this trip?');"
-                                                CssClass="btn btn-primary btn-sm" />
+                                                CssClass="btn btn-primary btn-sm text-nowrap px-3" />
                                         </td>
                                     </tr>
                                 </ItemTemplate>
@@ -98,9 +98,9 @@
 
             <!-- ACTIVE DELIVERY ROUTE -->
             <div class="active-route-card">
-                <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                     <h2 class="mb-0">Active Delivery Route</h2>
-                    <a href="ActiveTrip.aspx" class="btn btn-outline-primary btn-sm">Open Active Trip</a>
+                    <a href="ActiveTrip.aspx" class="btn btn-outline-primary btn-sm text-nowrap">Open Active Trip</a>
                 </div>
                 <div class="route-box">
                     <div class="route-location">

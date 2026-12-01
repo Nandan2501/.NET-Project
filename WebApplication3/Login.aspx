@@ -10,8 +10,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet" />
-    <link href="CSS/style.css" rel="stylesheet" />
-    <link href="CSS/Login.css" rel="stylesheet" />
+    <link href="CSS/style.css?v=4" rel="stylesheet" />
+    <link href="CSS/Login.css?v=2" rel="stylesheet" />
 </head>
 <body>
 <form id="form1" runat="server" novalidate="novalidate">

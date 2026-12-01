@@ -453,5 +453,107 @@ namespace WebApplication3
             message = "Trip completion confirmed! Second half (₹" + secondHalf.ToString("N0") + ") credited to driver's account.";
             return true;
         }
+
+        public static void EnsureDriverReviewsTable()
+        {
+            ExecuteNonQuery(@"
+                IF OBJECT_ID('dbo.DriverReviews', 'U') IS NULL
+                CREATE TABLE dbo.DriverReviews (
+                    ReviewId INT IDENTITY(1,1) PRIMARY KEY,
+                    BookingId INT NOT NULL UNIQUE,
+                    CustomerId INT NOT NULL,
+                    DriverId INT NOT NULL,
+                    Rating INT NOT NULL CHECK (Rating BETWEEN 1 AND 5),
+                    ReviewText NVARCHAR(1000) NULL,
+                    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+                    FOREIGN KEY (BookingId) REFERENCES Bookings(BookingId),
+                    FOREIGN KEY (CustomerId) REFERENCES Users(UserId),
+                    FOREIGN KEY (DriverId) REFERENCES Drivers(DriverId)
+                );");
+        }
+
+        public static DataTable GetDriverReviewForBooking(int bookingId)
+        {
+            EnsureDriverReviewsTable();
+            return ExecuteQuery(@"
+                SELECT TOP 1 ReviewId, Rating, ISNULL(ReviewText, '') AS ReviewText,
+                       FORMAT(CreatedAt, 'dd MMM yyyy, hh:mm tt') AS ReviewDate
+                FROM DriverReviews
+                WHERE BookingId = @BookingId",
+                new SqlParameter("@BookingId", bookingId));
+        }
+
+        public static bool SubmitDriverReview(int bookingId, int customerId, int rating, string reviewText, out string message)
+        {
+            message = string.Empty;
+            if (rating < 1 || rating > 5)
+            {
+                message = "Please select a rating between 1 and 5 stars.";
+                return false;
+            }
+
+            EnsureDriverReviewsTable();
+
+            DataTable bookingDt = ExecuteQuery(@"
+                SELECT TOP 1 BookingId, DriverId, BookingStatus
+                FROM Bookings
+                WHERE BookingId = @BookingId AND CustomerId = @CustomerId",
+                new SqlParameter("@BookingId", bookingId),
+                new SqlParameter("@CustomerId", customerId));
+
+            if (bookingDt.Rows.Count == 0)
+            {
+                message = "Booking not found.";
+                return false;
+            }
+
+            var bRow = bookingDt.Rows[0];
+            if (!bRow["BookingStatus"].ToString().Equals("Completed", StringComparison.OrdinalIgnoreCase) || bRow["DriverId"] == DBNull.Value)
+            {
+                message = "You can review the driver only after the trip is confirmed as completed.";
+                return false;
+            }
+
+            int driverId = Convert.ToInt32(bRow["DriverId"]);
+
+            int alreadyReviewed = Convert.ToInt32(ExecuteScalar(
+                "SELECT COUNT(1) FROM DriverReviews WHERE BookingId = @BookingId",
+                new SqlParameter("@BookingId", bookingId)) ?? 0);
+
+            if (alreadyReviewed > 0)
+            {
+                message = "You have already submitted a review for this trip.";
+                return false;
+            }
+
+            string err;
+            ExecuteNonQueryWithError(@"
+                INSERT INTO DriverReviews (BookingId, CustomerId, DriverId, Rating, ReviewText)
+                VALUES (@BookingId, @CustomerId, @DriverId, @Rating, @ReviewText)", out err,
+                new SqlParameter("@BookingId", bookingId),
+                new SqlParameter("@CustomerId", customerId),
+                new SqlParameter("@DriverId", driverId),
+                new SqlParameter("@Rating", rating),
+                new SqlParameter("@ReviewText", string.IsNullOrWhiteSpace(reviewText) ? (object)DBNull.Value : reviewText.Trim()));
+
+            if (!string.IsNullOrEmpty(err))
+            {
+                message = "Could not save review: " + err;
+                return false;
+            }
+
+            ExecuteNonQuery(@"
+                UPDATE Drivers
+                SET Rating = (
+                    SELECT ROUND(AVG(CAST(Rating AS DECIMAL(3,2))), 2)
+                    FROM DriverReviews
+                    WHERE DriverId = @DriverId
+                )
+                WHERE DriverId = @DriverId",
+                new SqlParameter("@DriverId", driverId));
+
+            message = "Thank you! Your driver review has been submitted.";
+            return true;
+        }
     }
 }

@@ -140,5 +140,17 @@ namespace WebApplication3
         protected global::System.Web.UI.WebControls.Button btnConfirmCompleted;
         protected global::System.Web.UI.WebControls.Button btnPayNow;
         protected global::System.Web.UI.WebControls.Label lblDetailMsg;
+        protected global::System.Web.UI.WebControls.Panel pnlDriverReview;
+        protected global::System.Web.UI.WebControls.Panel pnlReviewForm;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblReviewDriverName;
+        protected global::System.Web.UI.WebControls.RadioButtonList rblRating;
+        protected global::System.Web.UI.WebControls.TextBox txtReviewComment;
+        protected global::System.Web.UI.WebControls.Button btnSubmitReview;
+        protected global::System.Web.UI.WebControls.Label lblReviewMsg;
+        protected global::System.Web.UI.WebControls.Panel pnlSubmittedReview;
+        protected global::System.Web.UI.WebControls.Literal litReviewStars;
+        protected global::System.Web.UI.WebControls.Literal litReviewScore;
+        protected global::System.Web.UI.WebControls.Literal litReviewComment;
+        protected global::System.Web.UI.WebControls.Literal litReviewDate;
     }
 }

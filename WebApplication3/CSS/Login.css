@@ -1,16 +1,9 @@
-<<<<<<< HEAD
 /* =========================================================
    TRANSPO LOGIN PAGE - SPLIT SCREEN LAYOUT
    Left side: Brand photo (first half)
    Right side: Login form (second half)
 ========================================================= */
 
-=======
-/* ========================================
-   TRANSPO LOGIN PAGE
-   Centered login form - no left panel
-======================================== */
->>>>>>> 4b4ec0f9f7478d03db34eadd6690bc9926762df6
 * {
     box-sizing: border-box;
 }
@@ -142,7 +135,8 @@ body {
     font-weight: 600;
 }
 
-.login-input {
+.login-field .login-input,
+input.login-input {
     display: block;
     width: 100%;
     height: 48px;
@@ -153,15 +147,29 @@ body {
     background: #fff;
     color: #172033;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 15px !important;
+    line-height: 1.4;
     box-sizing: border-box;
+}
+
+input.login-input:-webkit-autofill,
+input.login-input:-webkit-autofill:hover,
+input.login-input:-webkit-autofill:focus,
+input.login-input:-webkit-autofill:active {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    -webkit-text-fill-color: #172033 !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    transition: background-color 5000s ease-in-out 0s;
 }
 
 .login-input::placeholder {
     color: #98a5b6;
+    font-size: 15px;
 }
 
-.login-input:focus {
+.login-field .login-input:focus,
+input.login-input:focus {
     border-color: #1762df;
     box-shadow: 0 0 0 3px rgba(23, 98, 223, 0.1);
 }
@@ -172,7 +180,8 @@ body {
     width: 100%;
 }
 
-.password-input {
+.login-field .password-input,
+input.password-input {
     padding-right: 45px;
 }
 
@@ -311,7 +320,3 @@ body {
         font-size: 25px;
     }
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> 4b4ec0f9f7478d03db34eadd6690bc9926762df6

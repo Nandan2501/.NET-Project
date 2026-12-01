@@ -85,7 +85,7 @@
 
                 <!-- LICENSE -->
                 <div class="ad-form-group">
-                    <label for="txtLicense">LICENSE NUMBER</label>
+                    <label for="txtLicense">DRIVER'S LICENSE NUMBER</label>
                     <asp:TextBox
                         ID="txtLicense"
                         runat="server"
@@ -142,20 +142,6 @@
                         Display="Dynamic"
                         CssClass="text-danger small validator-msg mt-1">
                     </asp:RequiredFieldValidator>
-                </div>
-
-                <!-- LICENSE PHOTO -->
-                <div class="ad-form-group ad-full-width">
-                    <label>DRIVER'S LICENSE PHOTO</label>
-                    <div class="ad-upload-box">
-                        <div class="ad-upload-icon">☁</div>
-                        <div class="ad-upload-title">Click to upload or drag and drop</div>
-                        <div class="ad-upload-info">    PNG, JPG or PDF (max. 5MB)</div>
-                        <asp:FileUpload
-                            ID="fuLicense"
-                            runat="server"
-                            CssClass="ad-file-upload" />
-                    </div>
                 </div>
 
             </div>

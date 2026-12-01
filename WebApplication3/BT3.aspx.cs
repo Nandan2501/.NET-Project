@@ -55,7 +55,7 @@ namespace WebApplication3
             DbHelper.CalculateEstimatedFare(vehicle, weightVal, out distKm, out baseFare, out tollsTaxes);
             decimal total = baseFare + tollsTaxes;
             litEstimatedCost.Text = "₹" + total.ToString("N0");
-            btnConfirm.Text = "Pay ₹" + total.ToString("N0") + " & Confirm Booking";
+            btnConfirm.Text = "Confirm Booking (Cash - ₹" + total.ToString("N0") + ")";
         }
 
         protected void btnBack_Click(object sender, EventArgs e)
@@ -158,7 +158,7 @@ namespace WebApplication3
                 new SqlParameter("@Handling", specialHandling));
 
             string paymentMethod = rblPaymentMethod.SelectedValue;
-            if (string.IsNullOrEmpty(paymentMethod)) paymentMethod = "UPI";
+            if (string.IsNullOrEmpty(paymentMethod)) paymentMethod = "Cash";
 
             // Full payment collected upfront
             DbHelper.ExecuteNonQuery(@"

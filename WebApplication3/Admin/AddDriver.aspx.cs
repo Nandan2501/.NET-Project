@@ -1,7 +1,6 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
 
 namespace WebApplication3
 {
@@ -74,25 +73,6 @@ namespace WebApplication3
             if (DateTime.TryParse(dobStr, out dob))
                 dobValue = dob;
 
-            string licenseDocPath = null;
-            if (fuLicense.HasFile)
-            {
-                string ext = Path.GetExtension(fuLicense.FileName)?.ToLowerInvariant();
-                if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".pdf")
-                {
-                    string uploadDir = Server.MapPath("~/Uploads/Licenses/");
-                    Directory.CreateDirectory(uploadDir);
-                    string fileName = "lic_" + DateTime.Now.Ticks + ext;
-                    fuLicense.SaveAs(Path.Combine(uploadDir, fileName));
-                    licenseDocPath = "~/Uploads/Licenses/" + fileName;
-                }
-                else
-                {
-                    lblDriverMsg.Text = "License file must be PNG, JPG, or PDF.";
-                    return;
-                }
-            }
-
             string err;
             if (ViewState["EditDriverId"] != null && ViewState["EditUserId"] != null)
             {
@@ -118,11 +98,9 @@ namespace WebApplication3
 
                 DbHelper.ExecuteNonQueryWithError(@"
                     UPDATE Drivers
-                    SET LicenseNumber = @LicenseNo,
-                        LicenseDocumentPath = COALESCE(@DocPath, LicenseDocumentPath)
+                    SET LicenseNumber = @LicenseNo
                     WHERE DriverId = @DriverId", out err,
                     new SqlParameter("@LicenseNo", licenseNo),
-                    new SqlParameter("@DocPath", (object)licenseDocPath ?? DBNull.Value),
                     new SqlParameter("@DriverId", driverId));
 
                 if (!string.IsNullOrEmpty(err))
@@ -193,11 +171,10 @@ namespace WebApplication3
                 int userId = Convert.ToInt32(newUserIdObj);
 
                 DbHelper.ExecuteNonQueryWithError(@"
-                    INSERT INTO Drivers (UserId, LicenseNumber, LicenseExpiry, VerificationStatus, Rating, LicenseDocumentPath, EmergencyContact, JoinDate)
-                    VALUES (@UserId, @LicenseNo, DATEADD(year, 5, GETDATE()), 'Active', 5.0, @DocPath, @Phone, CAST(GETDATE() AS DATE));", out err,
+                    INSERT INTO Drivers (UserId, LicenseNumber, LicenseExpiry, VerificationStatus, Rating, EmergencyContact, JoinDate)
+                    VALUES (@UserId, @LicenseNo, DATEADD(year, 5, GETDATE()), 'Active', 5.0, @Phone, CAST(GETDATE() AS DATE));", out err,
                     new SqlParameter("@UserId", userId),
                     new SqlParameter("@LicenseNo", licenseNo),
-                    new SqlParameter("@DocPath", (object)licenseDocPath ?? DBNull.Value),
                     new SqlParameter("@Phone", phone));
 
                 if (!string.IsNullOrEmpty(err))

@@ -15,13 +15,13 @@
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
 
-    <section class="driver-active-content" style="padding: 0;">
+    <section class="driver-active-content">
 
         <!-- TRACKING CARD -->
         <div class="driver-active-card tracking-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="tracking-label">TRACKING ID</div>
-                <span class="badge bg-primary"><asp:Literal ID="litTripStatus" runat="server" Text="Idle" /></span>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <div class="tracking-label mb-0">TRACKING ID</div>
+                <span class="badge bg-primary px-2 py-1"><asp:Literal ID="litTripStatus" runat="server" Text="Idle" /></span>
             </div>
             <div class="tracking-id"><asp:Literal ID="litTrackingId" runat="server">No Active Trip</asp:Literal></div>
             <div class="tracking-divider"></div>
@@ -60,7 +60,7 @@
 
         <!-- STATISTICS CARD -->
         <div class="driver-active-card statistics-card">
-            <h2>Load &amp; Payout Details</h2>
+            <h2 class="pb-2 border-bottom">Load &amp; Payout Details</h2>
 
             <div class="statistics-row">
                 <span>Customer</span>

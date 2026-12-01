@@ -45,19 +45,6 @@
             <div class="edit-profile-card">
 
 
-                <!-- PHOTO -->
-
-                <div class="photo-upload-section">
-    <asp:Image ID="imgProfile" runat="server"
-        CssClass="profile-photo"
-        ImageUrl="~/Images/profile.jpg"
-        AlternateText="Profile Photo" />
-
-   
-</div>
-
-
-
                 <!-- FORM -->
 
                 <div class="profile-form">
